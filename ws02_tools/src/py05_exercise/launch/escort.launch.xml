@@ -1,0 +1,23 @@
+<launch>
+    <arg name="turtle_back" default="turtle_back"/>
+
+    <node pkg="turtlesim" exec="turtlesim_node"/>
+    <node pkg="py05_exercise" exec="exer01_spawn_py" name="$(var turtle_back)">
+        <param name="x" value="2.0"/>
+        <param name="y" value="2.0"/>
+        <param name="theta" value="1.57"/>
+        <param name="turtle_name" value="$(var turtle_back)"/>
+    </node>    
+
+    <node pkg="py05_exercise" exec="exer02_tf_broadcaster_py" name="turtle1_world"/>
+    <node pkg="py05_exercise" exec="exer02_tf_broadcaster_py" name="back_world">
+        <param name="turtle" value="$(var turtle_back)"/>
+    </node>
+
+    <node pkg="tf2_ros" exec="static_transform_publisher" name="goal1_turtle1" args="-1.2 0 0 0 0 0 turtle1 goal_back"/>
+
+    <node pkg="py05_exercise" exec="exer03_tf_listener_py" name="listener_back">
+        <param name="father_frame" value="$(var turtle_back)"/>
+        <param name="child_frame" value="goal_back"/>
+    </node>
+</launch>

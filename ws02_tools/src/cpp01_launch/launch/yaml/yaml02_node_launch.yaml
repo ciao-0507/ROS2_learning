@@ -1,0 +1,17 @@
+# ros2 foxy版本对yaml文件的支持不完善
+
+launch:
+  - node:
+      pkg: "turtlesim"
+      exec: "turtlesim_node"
+      name: "t1"
+      namespace: "ns"
+      # exec_name: "my_yaml"  # 注意：ROS 2 Foxy 的 Node 动作可能不支持 `exec_name` 参数
+      respawn: "false"  # 或者使用布尔值 false，而非字符串 "false"
+      parameters:
+        - name: "background_r"
+          value: 100
+        - name: "background_g"
+          value: 100
+        - name: "background_b"
+          value: 100

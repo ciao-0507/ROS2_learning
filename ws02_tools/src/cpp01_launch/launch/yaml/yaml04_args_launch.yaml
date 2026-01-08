@@ -1,0 +1,14 @@
+launch:
+# 声明参数
+- arg:
+    name: "bg_b"
+    default: "0"
+# 调用参数
+- node:
+    pkg: "turtlesim"
+    exec: "turtlesim_node"
+    param:
+    -
+      name: "background_b"
+      value: $(var bg_b)
+# 通过执行launch倒入参数
